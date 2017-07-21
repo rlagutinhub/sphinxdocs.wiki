@@ -1,6 +1,10 @@
-# sphinxdocs
+## Docker: sphinxdocs
 
-Sphinx Documentation autoconfig with Apache SUBVERSION, Apapche HTTPD, LatexPDF. Use html_theme Read the Docs.
+Compiled Docker image: https://hub.docker.com/r/rlagutinhub/sphinxdocs/
+
+-	Sphinx Documentation autoconfig with Apache SUBVERSION, Apapche HTTPD, LatexPDF. 
+-	Use html_theme Read the Docs.
+-	Base image fedora:26
 
 #### Manual install
 
@@ -8,27 +12,35 @@ Sphinx Documentation autoconfig with Apache SUBVERSION, Apapche HTTPD, LatexPDF.
 git clone https://github.com/rlagutinhub/sphinxdocs.git
 cd sphinxdocs
 ```
+
 Docker Image:
+
 ```console
 docker build -t rlagutinhub/sphinxdocs:1 .
 ```
+
 Docker network:
+
 ```console
 docker network create -d bridge sphinxdocs_net-prod
 ```
+
 Docker volume:
+
 ```console
 docker volume create sphinxdocs_data-etc
 docker volume create sphinxdocs_data-log
 docker volume create sphinxdocs_data-www
 ```
+
 Docker container:
+
 ```console
 docker run -dit \
 	-e "DATA_DIR=/var/www/html" \
 	-e "SVN_NAME=docs.svn" \
 	-e "SPHINX_NAME=docs.example" \
-	-e "SPHINX_AUTHOR=author@example.com \
+	-e "SPHINX_AUTHOR=author@example.com" \
 	-e "SPHINX_PDF_SCHED_M=0" \
 	-e "SPHINX_PDF_SCHED_H=0" \
 	-e "SVN_VHOST=svn.docs.example.com" \
@@ -49,6 +61,7 @@ docker run -dit \
 ```
 
 Other:
+
 ```console
 docker ps -a
 docker container ls -a
