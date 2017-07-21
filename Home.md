@@ -8,29 +8,21 @@ Sphinx Documentation autoconfig with Apache SUBVERSION, Apapche HTTPD, LatexPDF.
 git clone https://github.com/rlagutinhub/sphinxdocs.git
 cd sphinxdocs
 ```
-
 Docker Image:
-
 ```console
 docker build -t rlagutinhub/sphinxdocs:1 .
 ```
-
 Docker network:
-
 ```console
 docker network create -d bridge sphinxdocs_net-prod
 ```
-
 Docker volume:
-
 ```console
 docker volume create sphinxdocs_data-etc
 docker volume create sphinxdocs_data-log
 docker volume create sphinxdocs_data-www
 ```
-
 Docker container:
-
 ```console
 docker run -dit \
 	-e "DATA_DIR=/var/www/html" \
@@ -57,7 +49,6 @@ docker run -dit \
 ```
 
 Other:
-
 ```console
 docker ps -a
 docker container ls -a
